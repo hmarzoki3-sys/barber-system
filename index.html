@@ -76,6 +76,7 @@ input,select{width:100%;padding:14px;border-radius:14px;border:1px solid #3a372a
     <button class="place" data-go="payments"><span class="ic">💰</span><b>الخلاص</b><small id="homePay"></small></button>
     <button class="place wide" data-go="expenses"><span class="ic">🧾</span><b>المصاريف اليومية</b><small id="homeExp"></small></button>
   </div>
+  <button class="bigpay" id="installBtn" style="background:#fff;color:#111;margin-top:12px">📲 ثبّت التطبيق فالتيليفون<small>باش يدخل مباشرة بلا متصفح</small></button>
   <div style="text-align:center;margin-top:10px">
     <button class="small-link" data-go="other">أخرى: الخدمات والأثمنة · النسخة الاحتياطية ⚙️</button>
   </div>
@@ -338,7 +339,14 @@ function render(){
 }
 $("todayLabel").textContent=new Date().toLocaleDateString("ar-MA",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 render();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=1").catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=2").catch(()=>{});
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;});
+if(window.matchMedia("(display-mode: standalone)").matches)$("installBtn").style.display="none";
+$("installBtn").onclick=async()=>{
+  if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;}
+  else alert("ضغط على ⋮ الفوق على اليمين، هبط لتحت واختار: Installer l'application");
+};
 </script>
 </body>
 </html>
