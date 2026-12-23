@@ -70,13 +70,13 @@ input,select{width:100%;padding:14px;border-radius:14px;border:1px solid #3a372a
     <div><b id="sumOut">0</b><span>مصاريف اليوم</span></div>
     <div><b id="sumNet">0</b><span>الصافي</span></div>
   </div>
+  <button class="bigpay" id="installBtn" style="background:#fff;color:#111;margin-bottom:12px">📲 ثبّت التطبيق فالتيليفون<small>باش يدخل مباشرة بلا متصفح</small></button>
   <button class="bigpay" id="bigPay">💰 خلّص<small>شي واحد خلّص؟ قيّدو هنا</small></button>
   <div class="grid">
     <button class="place" data-go="appointments"><span class="ic">📅</span><b>المواعيد</b><small id="homeAppt"></small></button>
     <button class="place" data-go="payments"><span class="ic">💰</span><b>الخلاص</b><small id="homePay"></small></button>
     <button class="place wide" data-go="expenses"><span class="ic">🧾</span><b>المصاريف اليومية</b><small id="homeExp"></small></button>
   </div>
-  <button class="bigpay" id="installBtn" style="background:#fff;color:#111;margin-top:12px">📲 ثبّت التطبيق فالتيليفون<small>باش يدخل مباشرة بلا متصفح</small></button>
   <div style="text-align:center;margin-top:10px">
     <button class="small-link" data-go="other">أخرى: الخدمات والأثمنة · النسخة الاحتياطية ⚙️</button>
   </div>
@@ -339,7 +339,7 @@ function render(){
 }
 $("todayLabel").textContent=new Date().toLocaleDateString("ar-MA",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 render();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=2").catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=3").catch(()=>{});
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;});
 if(window.matchMedia("(display-mode: standalone)").matches)$("installBtn").style.display="none";
