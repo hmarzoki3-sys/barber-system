@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>سيستيم الحلاق ✂️</title>
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;overflow-x:hidden;background:#0a0a0c;color:#f7f3e8;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+body{padding:calc(10px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom))}
+h1{font-size:1.25rem;margin:4px 0 2px;color:#f3cd62}
+.sub{color:#b9b2a0;font-size:.85rem;margin-bottom:12px}
+.card{background:#17171c;border:1px solid #2c2a22;border-radius:20px;padding:14px;margin-bottom:12px}
+.summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.summary b{display:block;font-size:1.15rem;color:#f3cd62}
+.summary span{font-size:.78rem;color:#b9b2a0}
+.bigpay{width:100%;border:0;border-radius:22px;padding:22px 10px;font-size:1.5rem;font-weight:900;background:linear-gradient(135deg,#f3cd62,#d9a92c);color:#201600;cursor:pointer;margin-bottom:12px;box-shadow:0 10px 28px rgba(217,169,44,.35)}
+.bigpay small{display:block;font-size:.85rem;font-weight:700;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.place{background:#17171c;border:1px solid #2c2a22;border-radius:20px;padding:18px 10px;text-align:center;cursor:pointer;color:#f7f3e8;width:100%}
+.place .ic{font-size:1.9rem;display:block}
+.place b{font-size:1.05rem;display:block;margin:6px 0 2px}
+.place small{color:#b9b2a0}
+.place.wide{grid-column:1/-1}
+h2{font-size:1.1rem;color:#f3cd62;margin:6px 0 10px}
+.row{display:flex;align-items:center;gap:8px;background:#17171c;border:1px solid #2c2a22;border-radius:16px;padding:12px;margin-bottom:8px}
+.row .grow{flex:1;min-width:0}
+.row small{color:#b9b2a0;display:block}
+.amt{font-weight:900;color:#62d99a;white-space:nowrap}
+.amt.out{color:#ff8a8a}
+.btn{border:1px solid #3a372a;background:#22222a;color:#f7f3e8;border-radius:12px;padding:9px 12px;font-weight:800;cursor:pointer;font-size:.9rem}
+.btn.gold{background:linear-gradient(135deg,#f3cd62,#d9a92c);color:#201600;border:0}
+.btn.danger{color:#ff8a8a}
+.btn.big{width:100%;padding:16px;font-size:1.1rem;border-radius:16px;margin-top:8px}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs .btn{flex:1}
+.tabs .btn.on{background:linear-gradient(135deg,#f3cd62,#d9a92c);color:#201600;border:0}
+.slot{width:100%;text-align:right;display:flex;gap:10px;align-items:center;background:#17171c;border:1px solid #2c2a22;border-radius:16px;padding:12px;margin-bottom:8px;color:#f7f3e8;cursor:pointer}
+.slot .h{font-weight:900;color:#f3cd62;font-size:1.05rem;min-width:56px}
+.slot.booked{border-color:#d9a92c;background:#1d1a10}
+.slot small{color:#b9b2a0;display:block}
+.slot .free{color:#62d99a;font-weight:800}
+.hidden{display:none!important}
+.empty{text-align:center;color:#b9b2a0;padding:22px 10px;line-height:1.9}
+nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:#17171cee;backdrop-filter:blur(8px);border:1px solid #3a372a;border-radius:24px;display:flex;align-items:center;padding:8px;z-index:50}
+nav button{flex:1;background:none;border:0;color:#b9b2a0;font-weight:800;font-size:.85rem;padding:8px 2px;cursor:pointer}
+nav button.on{color:#f3cd62}
+nav .plus{flex:0 0 58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#f3cd62,#d9a92c);color:#201600;font-size:1.7rem;font-weight:900;margin-top:-26px;box-shadow:0 8px 22px rgba(217,169,44,.45)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:flex;align-items:flex-end}
+.sheet .box{background:#17171c;width:100%;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-top:2px solid #d9a92c}
+label{display:block;font-weight:800;margin:10px 0 5px;font-size:.92rem}
+input,select{width:100%;padding:14px;border-radius:14px;border:1px solid #3a372a;background:#0f0f13;color:#f7f3e8;font-size:1.05rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip{border:1px solid #3a372a;background:#22222a;color:#f7f3e8;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#62d99a;color:#062b18;font-weight:900;padding:12px 20px;border-radius:999px;z-index:200;display:none;max-width:92vw;text-align:center}
+.small-link{background:none;border:0;color:#b9b2a0;font-weight:700;cursor:pointer;padding:8px}
+</style>
+</head>
+<body>
+<h1>✂️ سيستيم الحلاق</h1>
+<div class="sub" id="todayLabel"></div>
+<div class="toast" id="toast"></div>
+
+<main id="view-home">
+  <div class="card summary">
+    <div><b id="sumIn">0</b><span>خلاص اليوم</span></div>
+    <div><b id="sumOut">0</b><span>مصاريف اليوم</span></div>
+    <div><b id="sumNet">0</b><span>الصافي</span></div>
+  </div>
+  <button class="bigpay" id="bigPay">💰 خلّص<small>شي واحد خلّص؟ قيّدو هنا</small></button>
+  <div class="grid">
+    <button class="place" data-go="appointments"><span class="ic">📅</span><b>المواعيد</b><small id="homeAppt"></small></button>
+    <button class="place" data-go="payments"><span class="ic">💰</span><b>الخلاص</b><small id="homePay"></small></button>
+    <button class="place wide" data-go="expenses"><span class="ic">🧾</span><b>المصاريف اليومية</b><small id="homeExp"></small></button>
+  </div>
+  <div style="text-align:center;margin-top:10px">
+    <button class="small-link" data-go="other">أخرى: الخدمات والأثمنة · النسخة الاحتياطية ⚙️</button>
+  </div>
+</main>
+
+<main id="view-appointments" class="hidden">
+  <h2>📅 المواعيد</h2>
+  <div class="tabs">
+    <button class="btn on" data-day="0">اليوم</button>
+    <button class="btn" data-day="1">غدا</button>
+  </div>
+  <div id="slots"></div>
+</main>
+
+<main id="view-payments" class="hidden">
+  <h2>💰 الخلاص — شكون خلّص</h2>
+  <div class="card summary" style="grid-template-columns:1fr 1fr">
+    <div><b id="payToday">0</b><span>اليوم</span></div>
+    <div><b id="payMonth">0</b><span>هاد الشهر</span></div>
+  </div>
+  <button class="btn gold big" id="payAdd">💰 قيّد خلاص</button>
+  <div id="payList" style="margin-top:12px"></div>
+</main>
+
+<main id="view-expenses" class="hidden">
+  <h2>🧾 المصاريف اليومية</h2>
+  <div class="card summary">
+    <div><b id="expToday">0</b><span>مصاريف اليوم</span></div>
+    <div><b id="expMonthEnd">0</b><span>آخر الشهر</span></div>
+    <div><b id="expAll">0</b><span>المجموع</span></div>
+  </div>
+  <button class="btn gold big" id="expAdd">🧾 قيّد مصروف</button>
+  <div id="expList" style="margin-top:12px"></div>
+</main>
+
+<main id="view-other" class="hidden">
+  <h2>⚙️ أخرى</h2>
+  <div class="card">
+    <h2>✂️ الخدمات والأثمنة</h2>
+    <div id="svcList"></div>
+    <label>سمية الخدمة</label><input id="svcName" placeholder="مثال: حلاقة">
+    <label>الثمن (درهم)</label><input id="svcPrice" type="number" inputmode="decimal" placeholder="كتب الثمن">
+    <button class="btn gold big" id="svcAdd">زيد الخدمة</button>
+  </div>
+  <div class="card">
+    <h2>💾 النسخة الاحتياطية</h2>
+    <p style="color:#b9b2a0;line-height:1.8">المعلومات كتبقى غير فهاد التيليفون. حمّل نسخة مرة مرة وخليها عندك.</p>
+    <button class="btn big" id="backupBtn">💾 تحميل نسخة احتياطية</button>
+    <button class="btn big" id="restoreBtn">📂 رجّع نسخة</button>
+    <input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
+  </div>
+</main>
+
+<nav>
+  <button data-go="home" class="on">🏠<br>الرئيسية</button>
+  <button data-go="appointments">📅<br>المواعيد</button>
+  <button class="plus" id="navPlus" aria-label="خلّص">+</button>
+  <button data-go="payments">💰<br>الخلاص</button>
+  <button data-go="expenses">🧾<br>المصاريف</button>
+</nav>
+
+<div class="sheet hidden" id="sheet"><div class="box" id="sheetBox"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY="barber-system-v1";
+let db={payments:[],expenses:[],appointments:[],services:[]};
+try{const s=localStorage.getItem(KEY);if(s)db=Object.assign(db,JSON.parse(s));}catch(e){}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dstr=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>dstr(new Date());
+const money=n=>(+n||0).toLocaleString("fr-MA")+" درهم";
+let dayOffset=0;
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2600);}
+function go(v){
+  ["home","appointments","payments","expenses","other"].forEach(x=>$("view-"+x).classList.toggle("hidden",x!==v));
+  document.querySelectorAll("nav button[data-go]").forEach(b=>b.classList.toggle("on",b.dataset.go===v));
+  window.scrollTo(0,0);render();
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{dayOffset=+b.dataset.day;document.querySelectorAll("[data-day]").forEach(x=>x.classList.toggle("on",x===b));renderSlots();});
+
+function openSheet(html){$("sheetBox").innerHTML=html;$("sheet").classList.remove("hidden");}
+function closeSheet(){$("sheet").classList.add("hidden");}
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closeSheet();});
+
+/* ---- الخلاص ---- */
+function paySheet(edit){
+  const p=edit||{};
+  openSheet(`<h2>💰 ${edit?"بدّل":"قيّد"} الخلاص</h2>
+  ${db.services.length?`<div class="chips">${db.services.map(s=>`<button class="chip" data-amt="${s.price}" data-svc="${esc(s.name)}">${esc(s.name)} · ${s.price}</button>`).join("")}</div>`:""}
+  <label>شحال خلّص؟ (درهم)</label>
+  <input id="fAmt" type="number" inputmode="decimal" placeholder="كتب شحال" value="${edit?edit.amount:""}">
+  <label>شكون؟ (اختياري)</label>
+  <input id="fWho" placeholder="سمية الزبون" value="${esc(p.who||"")}">
+  <button class="btn gold big" id="fSave">✅ قيّد الخلاص</button>
+  <button class="btn big" onclick="closeSheet()">لغي</button>`);
+  document.querySelectorAll("[data-amt]").forEach(c=>c.onclick=()=>{$("fAmt").value=c.dataset.amt;if(!$("fWho").value)$("fWho").value=c.dataset.svc;});
+  $("fAmt").focus();
+  $("fSave").onclick=()=>{
+    const amount=parseFloat($("fAmt").value);
+    if(!amount||amount<=0){toast("كتب شحال خلّص");return;}
+    if(edit){edit.amount=amount;edit.who=$("fWho").value.trim();}
+    else db.payments.unshift({id:uid(),amount,who:$("fWho").value.trim(),date:today(),ts:Date.now()});
+    save();closeSheet();toast("تقيّد الخلاص ✅");render();
+  };
+}
+$("bigPay").onclick=()=>paySheet();
+$("navPlus").onclick=()=>paySheet();
+$("payAdd").onclick=()=>paySheet();
+
+/* ---- المصاريف ---- */
+function expSheet(edit){
+  const e=edit||{};
+  openSheet(`<h2>🧾 ${edit?"بدّل":"قيّد"} مصروف</h2>
+  <div class="tabs">
+    <button class="btn ${e.kind!=="monthend"?"on":""}" id="kDaily">مصروف اليوم</button>
+    <button class="btn ${e.kind==="monthend"?"on":""}" id="kMonth">آخر الشهر</button>
+  </div>
+  <label>شنو؟</label><input id="fWhat" placeholder="مثال: سلعة، الكرا..." value="${esc(e.what||"")}">
+  <label>شحال؟ (درهم)</label><input id="fAmt" type="number" inputmode="decimal" placeholder="كتب شحال" value="${edit?edit.amount:""}">
+  <button class="btn gold big" id="fSave">✅ قيّد المصروف</button>
+  <button class="btn big" onclick="closeSheet()">لغي</button>`);
+  let kind=e.kind||"daily";
+  $("kDaily").onclick=()=>{kind="daily";$("kDaily").classList.add("on");$("kMonth").classList.remove("on");};
+  $("kMonth").onclick=()=>{kind="monthend";$("kMonth").classList.add("on");$("kDaily").classList.remove("on");};
+  $("fSave").onclick=()=>{
+    const amount=parseFloat($("fAmt").value);
+    if(!amount||amount<=0){toast("كتب شحال");return;}
+    if(edit){edit.amount=amount;edit.what=$("fWhat").value.trim();edit.kind=kind;}
+    else db.expenses.unshift({id:uid(),amount,what:$("fWhat").value.trim(),kind,date:today(),ts:Date.now()});
+    save();closeSheet();toast("تقيّد المصروف ✅");render();
+  };
+}
+$("expAdd").onclick=()=>expSheet();
+
+/* ---- المواعيد ---- */
+function slotDate(){const d=new Date();d.setDate(d.getDate()+dayOffset);return dstr(d);}
+function renderSlots(){
+  const date=slotDate();let html="";
+  for(let h=9;h<=22;h++){
+    const hour=String(h).padStart(2,"0")+":00";
+    const a=db.appointments.find(x=>x.date===date&&x.hour===hour);
+    if(a){
+      html+=`<div class="slot booked"><span class="h">${hour}</span><span style="flex:1"><b>${esc(a.name)}</b><small>📞 ${esc(a.phone||"")}${a.done?" · سالا وخلّص ✅":""}</small></span>
+      ${a.done?"":`<button class="btn gold" data-done="${a.id}">سالا وخلّص</button>`}
+      <button class="btn" data-editappt="${a.id}">بدّل</button>
+      <button class="btn danger" data-delappt="${a.id}">حذف</button></div>`;
+    }else{
+      html+=`<button class="slot" data-slot="${hour}"><span class="h">${hour}</span><span class="free">خاوية — ضغط تحجز</span></button>`;
+    }
+  }
+  $("slots").innerHTML=html;
+  document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>apptSheet(b.dataset.slot));
+  document.querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>doneAppt(b.dataset.done));
+  document.querySelectorAll("[data-editappt]").forEach(b=>b.onclick=()=>{const a=db.appointments.find(x=>x.id===b.dataset.editappt);apptSheet(a.hour,a);});
+  document.querySelectorAll("[data-delappt]").forEach(b=>b.onclick=()=>{if(confirm("تحذف هاد الموعد؟")){db.appointments=db.appointments.filter(x=>x.id!==b.dataset.delappt);save();render();}});
+}
+function apptSheet(hour,edit){
+  const a=edit||{};
+  openSheet(`<h2>📅 حجز ${hour}</h2>
+  <label>سمية الزبون</label><input id="fName" placeholder="كتب السمية" value="${esc(a.name||"")}">
+  <label>النمرة</label><input id="fPhone" type="tel" inputmode="tel" placeholder="06........" value="${esc(a.phone||"")}">
+  <label>شحال غيخلّص؟ (اختياري)</label><input id="fAmt" type="number" inputmode="decimal" placeholder="كتب شحال" value="${a.amount||""}">
+  <button class="btn gold big" id="fSave">✅ حجز ${hour}</button>
+  <button class="btn big" onclick="closeSheet()">لغي</button>`);
+  $("fName").focus();
+  $("fSave").onclick=()=>{
+    const name=$("fName").value.trim();
+    if(!name){toast("كتب سمية الزبون");return;}
+    const date=slotDate();
+    const clash=db.appointments.find(x=>x.date===date&&x.hour===hour&&(!edit||x.id!==edit.id));
+    if(clash){toast("الساعة "+hour+" عامرة");return;}
+    const data={name,phone:$("fPhone").value.trim(),amount:parseFloat($("fAmt").value)||0};
+    if(edit)Object.assign(edit,data);
+    else db.appointments.push({id:uid(),date,hour,done:false,...data});
+    save();closeSheet();toast("تحجزات "+hour+" ✅");render();
+  };
+}
+function doneAppt(id){
+  const a=db.appointments.find(x=>x.id===id);if(!a)return;
+  openSheet(`<h2>✅ سالا وخلّص</h2><p style="color:#b9b2a0">${esc(a.name)} · ${a.hour}</p>
+  <label>شحال خلّص؟ (درهم)</label><input id="fAmt" type="number" inputmode="decimal" placeholder="كتب شحال" value="${a.amount||""}">
+  <button class="btn gold big" id="fSave">💰 قيّد الخلاص</button>
+  <button class="btn big" onclick="closeSheet()">لغي</button>`);
+  $("fAmt").focus();
+  $("fSave").onclick=()=>{
+    const amount=parseFloat($("fAmt").value);
+    if(!amount||amount<=0){toast("كتب شحال خلّص");return;}
+    a.done=true;a.amount=amount;
+    db.payments.unshift({id:uid(),amount,who:a.name,date:today(),ts:Date.now(),apptId:a.id});
+    save();closeSheet();toast("سالا وتقيّد الخلاص ✅");render();
+  };
+}
+
+/* ---- الخدمات ---- */
+$("svcAdd").onclick=()=>{
+  const name=$("svcName").value.trim(),price=parseFloat($("svcPrice").value);
+  if(!name||!price){toast("كتب سمية الخدمة والثمن");return;}
+  db.services.push({id:uid(),name,price});save();
+  $("svcName").value="";$("svcPrice").value="";toast("تزادت الخدمة ✅");render();
+};
+
+/* ---- النسخة الاحتياطية ---- */
+$("backupBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="barber-backup-"+today()+".json";a.click();URL.revokeObjectURL(a.href);
+};
+$("restoreBtn").onclick=()=>$("restoreFile").click();
+$("restoreFile").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  f.text().then(t=>{try{const d=JSON.parse(t);db={payments:d.payments||[],expenses:d.expenses||[],appointments:d.appointments||[],services:d.services||[]};save();toast("رجعات النسخة ✅");render();}catch(err){toast("هاد الملف ما صالحش");}});
+};
+
+/* ---- العرض ---- */
+function render(){
+  const t=today(),m=t.slice(0,7);
+  const inToday=db.payments.filter(p=>p.date===t).reduce((s,p)=>s+p.amount,0);
+  const outToday=db.expenses.filter(e=>e.date===t&&e.kind!=="monthend").reduce((s,e)=>s+e.amount,0);
+  $("sumIn").textContent=money(inToday);
+  $("sumOut").textContent=money(outToday);
+  $("sumNet").textContent=money(inToday-outToday);
+  const apptToday=db.appointments.filter(a=>a.date===t&&!a.done).length;
+  $("homeAppt").textContent=apptToday?apptToday+" موعد اليوم":"ما كاين حتى موعد اليوم";
+  $("homePay").textContent="اليوم "+money(inToday);
+  $("homeExp").textContent="اليوم "+money(outToday);
+  $("payToday").textContent=money(inToday);
+  $("payMonth").textContent=money(db.payments.filter(p=>p.date.startsWith(m)).reduce((s,p)=>s+p.amount,0));
+  $("payList").innerHTML=db.payments.length?db.payments.map(p=>`
+    <div class="row"><span class="grow"><b>${esc(p.who||"زبون")}</b><small>${p.date}</small></span>
+    <span class="amt">${money(p.amount)}</span>
+    <button class="btn" data-editpay="${p.id}">بدّل</button>
+    <button class="btn danger" data-delpay="${p.id}">حذف</button></div>`).join("")
+    :`<div class="empty">ما كاين حتى خلاص باقي.<br>ضغط على 💰 خلّص باش تقيّد أول واحد.</div>`;
+  document.querySelectorAll("[data-editpay]").forEach(b=>b.onclick=()=>paySheet(db.payments.find(p=>p.id===b.dataset.editpay)));
+  document.querySelectorAll("[data-delpay]").forEach(b=>b.onclick=()=>{if(confirm("تحذف هاد الخلاص؟")){db.payments=db.payments.filter(p=>p.id!==b.dataset.delpay);save();render();}});
+  const monthEnd=db.expenses.filter(e=>e.kind==="monthend"&&e.date.startsWith(m)).reduce((s,e)=>s+e.amount,0);
+  $("expToday").textContent=money(outToday);
+  $("expMonthEnd").textContent=money(monthEnd);
+  $("expAll").textContent=money(db.expenses.filter(e=>e.date.startsWith(m)).reduce((s,e)=>s+e.amount,0));
+  const daily=db.expenses.filter(e=>e.kind!=="monthend"),mend=db.expenses.filter(e=>e.kind==="monthend");
+  const expRow=e=>`<div class="row"><span class="grow"><b>${esc(e.what||"مصروف")}</b><small>${e.date}</small></span>
+    <span class="amt out">${money(e.amount)}</span>
+    <button class="btn" data-editexp="${e.id}">بدّل</button>
+    <button class="btn danger" data-delexp="${e.id}">حذف</button></div>`;
+  $("expList").innerHTML=(daily.length?`<h2>مصاريف اليوم</h2>`+daily.map(expRow).join(""):"")
+    +(mend.length?`<h2>مصاريف آخر الشهر</h2>`+mend.map(expRow).join(""):"")
+    +(!db.expenses.length?`<div class="empty">ما كاين حتى مصروف باقي.<br>قيّد مصروف اليوم ولا ديال آخر الشهر بحال الكرا.</div>`:"");
+  document.querySelectorAll("[data-editexp]").forEach(b=>b.onclick=()=>expSheet(db.expenses.find(e=>e.id===b.dataset.editexp)));
+  document.querySelectorAll("[data-delexp]").forEach(b=>b.onclick=()=>{if(confirm("تحذف هاد المصروف؟")){db.expenses=db.expenses.filter(e=>e.id!==b.dataset.delexp);save();render();}});
+  $("svcList").innerHTML=db.services.length?db.services.map(s=>`
+    <div class="row"><span class="grow"><b>${esc(s.name)}</b></span><span class="amt">${money(s.price)}</span>
+    <button class="btn danger" data-delsvc="${s.id}">حذف</button></div>`).join("")
+    :`<div class="empty">زيد الخدمات بالأثمنة ديالك أول مرة،<br>باش يبانو ليك ملي تقيّد الخلاص.</div>`;
+  document.querySelectorAll("[data-delsvc]").forEach(b=>b.onclick=()=>{db.services=db.services.filter(s=>s.id!==b.dataset.delsvc);save();render();});
+  renderSlots();
+}
+$("todayLabel").textContent=new Date().toLocaleDateString("ar-MA",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=1").catch(()=>{});
+</script>
+</body>
+</html>
