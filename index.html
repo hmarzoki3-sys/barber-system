@@ -76,6 +76,7 @@ input,select{width:100%;padding:14px;border-radius:14px;border:1px solid #3a372a
     <button class="place" data-go="appointments"><span class="ic">📅</span><b>المواعيد</b><small id="homeAppt"></small></button>
     <button class="place" data-go="payments"><span class="ic">💰</span><b>الخلاص</b><small id="homePay"></small></button>
     <button class="place wide" data-go="expenses"><span class="ic">🧾</span><b>المصاريف اليومية</b><small id="homeExp"></small></button>
+    <button class="place wide" id="monthBtn"><span class="ic">📊</span><b>مداخيل الشهر 🔒</b><small>كل نهار شحال دخل · بكلمة السر</small></button>
   </div>
   <div style="text-align:center;margin-top:10px">
     <button class="small-link" data-go="other">أخرى: الخدمات والأثمنة · النسخة الاحتياطية ⚙️</button>
@@ -110,6 +111,19 @@ input,select{width:100%;padding:14px;border-radius:14px;border:1px solid #3a372a
   </div>
   <button class="btn gold big" id="expAdd">🧾 قيّد مصروف</button>
   <div id="expList" style="margin-top:12px"></div>
+</main>
+
+<main id="view-month" class="hidden">
+  <h2>📊 مداخيل هاد الشهر كامل</h2>
+  <div class="card" style="text-align:center">
+    <div style="color:#b9b2a0;font-weight:800">المجموع ديال الشهر كامل</div>
+    <div id="monthTotal" style="font-size:2rem;font-weight:900;color:#f3cd62;margin:6px 0">0 درهم</div>
+    <div id="monthNet" style="color:#b9b2a0;line-height:1.9"></div>
+  </div>
+  <h2>كل نهار شحال دخل</h2>
+  <div id="monthDays"></div>
+  <button class="btn big" id="changePassBtn">🔑 بدّل كلمة السر</button>
+  <button class="btn big" data-go="home">🏠 رجوع للرئيسية</button>
 </main>
 
 <main id="view-other" class="hidden">
@@ -154,7 +168,7 @@ const money=n=>(+n||0).toLocaleString("fr-MA")+" درهم";
 let dayOffset=0;
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2600);}
 function go(v){
-  ["home","appointments","payments","expenses","other"].forEach(x=>$("view-"+x).classList.toggle("hidden",x!==v));
+  ["home","appointments","payments","expenses","month","other"].forEach(x=>$("view-"+x).classList.toggle("hidden",x!==v));
   document.querySelectorAll("nav button[data-go]").forEach(b=>b.classList.toggle("on",b.dataset.go===v));
   window.scrollTo(0,0);render();
 }
@@ -274,6 +288,59 @@ function doneAppt(id){
   };
 }
 
+/* ---- مداخيل الشهر بكلمة السر ---- */
+const PASS_KEY="barber-month-pass";
+let monthUnlocked=false;
+async function hashPass(p){
+  try{
+    const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("barber:"+p));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  }catch(e){
+    let h=0;const s="barber:"+p;
+    for(let i=0;i<s.length;i++)h=((h<<5)-h+s.charCodeAt(i))|0;
+    return "h"+h;
+  }
+}
+function monthGate(change){
+  const has=!!localStorage.getItem(PASS_KEY);
+  if(!has||change){
+    openSheet(`<h2>🔑 ${change?"بدّل":"دير"} كلمة السر</h2>
+    <p style="color:#b9b2a0;line-height:1.8">هاد كلمة السر غادي تحمي بلاصة مداخيل الشهر. ما تنساهاش.</p>
+    <label>كتب كلمة السر</label>
+    <input id="fPass" type="password" inputmode="numeric" placeholder="كلمة السر">
+    <label>عاود كلمة السر</label>
+    <input id="fPass2" type="password" inputmode="numeric" placeholder="عاودها هنا">
+    <p id="passErr" style="color:#ff8a8a;font-weight:800"></p>
+    <button class="btn gold big" id="fSave">✅ حفظ كلمة السر</button>
+    <button class="btn big" onclick="closeSheet()">لغي</button>`);
+    $("fPass").focus();
+    $("fSave").onclick=async()=>{
+      const p=$("fPass").value;
+      if(p.length<4){$("passErr").textContent="كلمة السر خاصها تكون 4 أرقام ولا كثر";return;}
+      if(p!==$("fPass2").value){$("passErr").textContent="كلمة السر ما متطابقاش، عاود";return;}
+      localStorage.setItem(PASS_KEY,await hashPass(p));
+      monthUnlocked=true;closeSheet();toast("تحفظات كلمة السر ✅");go("month");
+    };
+  }else{
+    openSheet(`<h2>🔒 مداخيل الشهر</h2>
+    <label>كتب كلمة السر</label>
+    <input id="fPass" type="password" inputmode="numeric" placeholder="كلمة السر">
+    <p id="passErr" style="color:#ff8a8a;font-weight:800"></p>
+    <button class="btn gold big" id="fSave">🔓 دخول</button>
+    <button class="btn big" onclick="closeSheet()">لغي</button>`);
+    $("fPass").focus();
+    const tryOpen=async()=>{
+      if(await hashPass($("fPass").value)===localStorage.getItem(PASS_KEY)){
+        monthUnlocked=true;closeSheet();go("month");
+      }else $("passErr").textContent="كلمة السر غلاطة، عاود";
+    };
+    $("fSave").onclick=tryOpen;
+    $("fPass").onkeydown=e=>{if(e.key==="Enter")tryOpen();};
+  }
+}
+$("monthBtn").onclick=()=>{if(monthUnlocked)go("month");else monthGate(false);};
+$("changePassBtn").onclick=()=>monthGate(true);
+
 /* ---- الخدمات ---- */
 $("svcAdd").onclick=()=>{
   const name=$("svcName").value.trim(),price=parseFloat($("svcPrice").value);
@@ -335,11 +402,23 @@ function render(){
     <button class="btn danger" data-delsvc="${s.id}">حذف</button></div>`).join("")
     :`<div class="empty">زيد الخدمات بالأثمنة ديالك أول مرة،<br>باش يبانو ليك ملي تقيّد الخلاص.</div>`;
   document.querySelectorAll("[data-delsvc]").forEach(b=>b.onclick=()=>{db.services=db.services.filter(s=>s.id!==b.dataset.delsvc);save();render();});
+  const monthPays=db.payments.filter(p=>p.date.startsWith(m));
+  const monthIn=monthPays.reduce((s,p)=>s+p.amount,0);
+  const monthOut=db.expenses.filter(e=>e.date.startsWith(m)).reduce((s,e)=>s+e.amount,0);
+  $("monthTotal").textContent=money(monthIn);
+  $("monthNet").innerHTML=`المصاريف ديال الشهر: <b style="color:#ff8a8a">${money(monthOut)}</b><br>الصافي ديال الشهر: <b style="color:#62d99a">${money(monthIn-monthOut)}</b>`;
+  const byDay={};
+  monthPays.forEach(p=>{byDay[p.date]=byDay[p.date]||{total:0,count:0};byDay[p.date].total+=p.amount;byDay[p.date].count++;});
+  const days=Object.keys(byDay).sort().reverse();
+  $("monthDays").innerHTML=days.length?days.map(d=>{
+    const label=new Date(d+"T12:00:00").toLocaleDateString("ar-MA",{weekday:"long",day:"numeric",month:"long"});
+    return `<div class="row"><span class="grow"><b>${label}</b><small>${byDay[d].count} واحد خلّص</small></span><span class="amt">${money(byDay[d].total)}</span></div>`;
+  }).join(""):`<div class="empty">ما دخل حتى درهم هاد الشهر باقي.</div>`;
   renderSlots();
 }
 $("todayLabel").textContent=new Date().toLocaleDateString("ar-MA",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 render();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=3").catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=4").catch(()=>{});
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;});
 if(window.matchMedia("(display-mode: standalone)").matches)$("installBtn").style.display="none";
